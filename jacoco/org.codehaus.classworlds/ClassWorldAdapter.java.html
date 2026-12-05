@@ -30,7 +30,7 @@ import java.util.Vector;
  */
 @SuppressWarnings(&quot;rawtypes&quot;)
 @Deprecated
-public class ClassWorldAdapter extends ClassWorld {
+public final class ClassWorldAdapter extends ClassWorld {
 
     public static ClassWorldAdapter getInstance(org.codehaus.plexus.classworlds.ClassWorld newWorld) {
 <span class="nc" id="L36">        return new ClassWorldAdapter(newWorld);</span>
@@ -43,46 +43,51 @@ public class ClassWorldAdapter extends ClassWorld {
 <span class="nc" id="L43">        this.world = newWorld;</span>
 <span class="nc" id="L44">    }</span>
 
+    @Override
     public ClassRealm newRealm(String id) throws DuplicateRealmException {
         try {
-<span class="nc" id="L48">            return ClassRealmAdapter.getInstance(world.newRealm(id));</span>
-<span class="nc" id="L49">        } catch (org.codehaus.plexus.classworlds.realm.DuplicateRealmException e) {</span>
-<span class="nc" id="L50">            throw new DuplicateRealmException(this, e.getId());</span>
+<span class="nc" id="L49">            return ClassRealmAdapter.getInstance(world.newRealm(id));</span>
+<span class="nc" id="L50">        } catch (org.codehaus.plexus.classworlds.realm.DuplicateRealmException e) {</span>
+<span class="nc" id="L51">            throw new DuplicateRealmException(this, e.getId());</span>
         }
     }
 
+    @Override
     public ClassRealm newRealm(String id, ClassLoader classLoader) throws DuplicateRealmException {
         try {
-<span class="nc" id="L56">            return ClassRealmAdapter.getInstance(world.newRealm(id, classLoader));</span>
-<span class="nc" id="L57">        } catch (org.codehaus.plexus.classworlds.realm.DuplicateRealmException e) {</span>
-<span class="nc" id="L58">            throw new DuplicateRealmException(this, e.getId());</span>
+<span class="nc" id="L58">            return ClassRealmAdapter.getInstance(world.newRealm(id, classLoader));</span>
+<span class="nc" id="L59">        } catch (org.codehaus.plexus.classworlds.realm.DuplicateRealmException e) {</span>
+<span class="nc" id="L60">            throw new DuplicateRealmException(this, e.getId());</span>
         }
     }
 
+    @Override
     public void disposeRealm(String id) throws NoSuchRealmException {
         try {
-<span class="nc" id="L64">            world.disposeRealm(id);</span>
-<span class="nc" id="L65">        } catch (org.codehaus.plexus.classworlds.realm.NoSuchRealmException e) {</span>
-<span class="nc" id="L66">            throw new NoSuchRealmException(this, e.getId());</span>
-<span class="nc" id="L67">        }</span>
-<span class="nc" id="L68">    }</span>
+<span class="nc" id="L67">            world.disposeRealm(id);</span>
+<span class="nc" id="L68">        } catch (org.codehaus.plexus.classworlds.realm.NoSuchRealmException e) {</span>
+<span class="nc" id="L69">            throw new NoSuchRealmException(this, e.getId());</span>
+<span class="nc" id="L70">        }</span>
+<span class="nc" id="L71">    }</span>
 
+    @Override
     public ClassRealm getRealm(String id) throws NoSuchRealmException {
         try {
-<span class="nc" id="L72">            return ClassRealmAdapter.getInstance(world.getRealm(id));</span>
-<span class="nc" id="L73">        } catch (org.codehaus.plexus.classworlds.realm.NoSuchRealmException e) {</span>
-<span class="nc" id="L74">            throw new NoSuchRealmException(this, e.getId());</span>
+<span class="nc" id="L76">            return ClassRealmAdapter.getInstance(world.getRealm(id));</span>
+<span class="nc" id="L77">        } catch (org.codehaus.plexus.classworlds.realm.NoSuchRealmException e) {</span>
+<span class="nc" id="L78">            throw new NoSuchRealmException(this, e.getId());</span>
         }
     }
 
+    @Override
     public Collection getRealms() {
-<span class="nc" id="L79">        Collection&lt;org.codehaus.plexus.classworlds.realm.ClassRealm&gt; realms = world.getRealms();</span>
-<span class="nc" id="L80">        Vector&lt;ClassRealmAdapter&gt; ret = new Vector&lt;&gt;();</span>
-<span class="nc bnc" id="L81" title="All 2 branches missed.">        for (org.codehaus.plexus.classworlds.realm.ClassRealm classRealm : realms) {</span>
-<span class="nc" id="L82">            ret.add(ClassRealmAdapter.getInstance(classRealm));</span>
-<span class="nc" id="L83">        }</span>
+<span class="nc" id="L84">        Collection&lt;org.codehaus.plexus.classworlds.realm.ClassRealm&gt; realms = world.getRealms();</span>
+<span class="nc" id="L85">        Vector&lt;ClassRealmAdapter&gt; ret = new Vector&lt;&gt;();</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">        for (org.codehaus.plexus.classworlds.realm.ClassRealm classRealm : realms) {</span>
+<span class="nc" id="L87">            ret.add(ClassRealmAdapter.getInstance(classRealm));</span>
+<span class="nc" id="L88">        }</span>
 
-<span class="nc" id="L85">        return ret;</span>
+<span class="nc" id="L90">        return ret;</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

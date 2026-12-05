@@ -73,12 +73,12 @@ class Entry implements Comparable&lt;Entry&gt; {
                 // a binary class name, e.g. java.lang.Object
 
 <span class="fc" id="L75">                int index = name.lastIndexOf('.');</span>
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">                pkgName = (index &lt; 0) ? &quot;&quot; : name.substring(0, index);</span>
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">                pkgName = index &lt; 0 ? &quot;&quot; : name.substring(0, index);</span>
 <span class="fc" id="L77">            } else {</span>
                 // a resource name, e.g. java/lang/Object.class
 
 <span class="fc" id="L80">                int index = name.lastIndexOf('/');</span>
-<span class="pc bpc" id="L81" title="1 of 2 branches missed.">                pkgName = (index &lt; 0) ? &quot;&quot; : name.substring(0, index).replace('/', '.');</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">                pkgName = index &lt; 0 ? &quot;&quot; : name.substring(0, index).replace('/', '.');</span>
             }
 
 <span class="pc bpc" id="L84" title="1 of 4 branches missed.">            return pkgName.length() == pkg.length() - 2 &amp;&amp; pkg.regionMatches(0, pkgName, 0, pkgName.length());</span>
@@ -147,6 +147,7 @@ class Entry implements Comparable&lt;Entry&gt; {
      *         if they are equal, or 1 if this object sorts
      *         after that object.
      */
+    @Override
     public int compareTo(Entry that) {
         // We are reverse sorting this list, so that
         // we get longer matches first:
@@ -155,7 +156,7 @@ class Entry implements Comparable&lt;Entry&gt; {
         //     com.werken.foo
         //     com.werken
 
-<span class="fc" id="L158">        return -(getPackageName().compareTo(that.getPackageName()));</span>
+<span class="fc" id="L159">        return -getPackageName().compareTo(that.getPackageName());</span>
     }
 
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -174,10 +175,11 @@ class Entry implements Comparable&lt;Entry&gt; {
      * @return &lt;code&gt;true&lt;/code&gt; if the two objects are
      *         semantically equivalent, otherwise &lt;code&gt;false&lt;/code&gt;.
      */
+    @Override
     public boolean equals(Object thatObj) {
-<span class="fc" id="L178">        Entry that = (Entry) thatObj;</span>
+<span class="fc" id="L180">        Entry that = (Entry) thatObj;</span>
 
-<span class="fc" id="L180">        return getPackageName().equals(that.getPackageName());</span>
+<span class="fc" id="L182">        return getPackageName().equals(that.getPackageName());</span>
     }
 
     /**
@@ -186,12 +188,14 @@ class Entry implements Comparable&lt;Entry&gt; {
      * based on the packagename.
      * &lt;/p&gt;
      */
+    @Override
     public int hashCode() {
-<span class="fc" id="L190">        return getPackageName().hashCode();</span>
+<span class="fc" id="L193">        return getPackageName().hashCode();</span>
     }
 
+    @Override
     public String toString() {
-<span class="nc" id="L194">        return &quot;Entry[import &quot; + getPackageName() + &quot; from realm &quot; + getClassLoader() + &quot;]&quot;;</span>
+<span class="nc" id="L198">        return &quot;Entry[import &quot; + getPackageName() + &quot; from realm &quot; + getClassLoader() + &quot;]&quot;;</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -42,10 +42,12 @@ public class BytesURLConnection extends URLConnection {
 <span class="nc" id="L42">        this.content = content;</span>
 <span class="nc" id="L43">    }</span>
 
-<span class="nc" id="L45">    public void connect() {}</span>
+    @Override
+<span class="nc" id="L46">    public void connect() {}</span>
 
+    @Override
     public InputStream getInputStream() {
-<span class="nc" id="L48">        return new ByteArrayInputStream(content);</span>
+<span class="nc" id="L50">        return new ByteArrayInputStream(content);</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

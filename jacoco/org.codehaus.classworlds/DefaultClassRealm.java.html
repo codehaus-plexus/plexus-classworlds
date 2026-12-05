@@ -46,33 +46,40 @@ public class DefaultClassRealm implements ClassRealm {
 <span class="nc" id="L46">                ClassWorldReverseAdapter.getInstance(world), id, foreignClassLoader));</span>
 <span class="nc" id="L47">    }</span>
 
+    @Override
     public URL[] getConstituents() {
-<span class="nc" id="L50">        return adapter.getConstituents();</span>
+<span class="nc" id="L51">        return adapter.getConstituents();</span>
     }
 
+    @Override
     public ClassRealm getParent() {
-<span class="nc" id="L54">        return adapter.getParentRealm();</span>
+<span class="nc" id="L56">        return adapter.getParentRealm();</span>
     }
 
+    @Override
     public void setParent(ClassRealm parent) {
-<span class="nc" id="L58">        adapter.setParent(parent);</span>
-<span class="nc" id="L59">    }</span>
+<span class="nc" id="L61">        adapter.setParent(parent);</span>
+<span class="nc" id="L62">    }</span>
 
+    @Override
     public String getId() {
-<span class="nc" id="L62">        return adapter.getId();</span>
+<span class="nc" id="L66">        return adapter.getId();</span>
     }
 
+    @Override
     public ClassWorld getWorld() {
-<span class="nc" id="L66">        return adapter.getWorld();</span>
+<span class="nc" id="L71">        return adapter.getWorld();</span>
     }
 
+    @Override
     public void importFrom(String realmId, String packageName) throws NoSuchRealmException {
-<span class="nc" id="L70">        adapter.importFrom(realmId, packageName);</span>
-<span class="nc" id="L71">    }</span>
+<span class="nc" id="L76">        adapter.importFrom(realmId, packageName);</span>
+<span class="nc" id="L77">    }</span>
 
+    @Override
     public void addConstituent(URL constituent) {
-<span class="nc" id="L74">        adapter.addConstituent(constituent);</span>
-<span class="nc" id="L75">    }</span>
+<span class="nc" id="L81">        adapter.addConstituent(constituent);</span>
+<span class="nc" id="L82">    }</span>
 
     /**
      *  Adds a byte[] class definition as a constituent for locating classes.
@@ -86,60 +93,69 @@ public class DefaultClassRealm implements ClassRealm {
      */
     public void addConstituent(String constituent, byte[] b) throws ClassNotFoundException {
         try {
-            File path, file;
-<span class="nc bnc" id="L90" title="All 2 branches missed.">            if (constituent.lastIndexOf('.') != -1) {</span>
-<span class="nc" id="L91">                path = new File(&quot;byteclass/&quot;</span>
+            File path;
+            File file;
+<span class="nc bnc" id="L98" title="All 2 branches missed.">            if (constituent.lastIndexOf('.') != -1) {</span>
+<span class="nc" id="L99">                path = new File(&quot;byteclass/&quot;</span>
                         + constituent
-<span class="nc" id="L93">                                .substring(0, constituent.lastIndexOf('.') + 1)</span>
-<span class="nc" id="L94">                                .replace('.', File.separatorChar));</span>
+<span class="nc" id="L101">                                .substring(0, constituent.lastIndexOf('.') + 1)</span>
+<span class="nc" id="L102">                                .replace('.', File.separatorChar));</span>
 
-<span class="nc" id="L96">                file = new File(path, constituent.substring(constituent.lastIndexOf('.') + 1) + &quot;.class&quot;);</span>
+<span class="nc" id="L104">                file = new File(path, constituent.substring(constituent.lastIndexOf('.') + 1) + &quot;.class&quot;);</span>
             } else {
-<span class="nc" id="L98">                path = new File(&quot;byteclass/&quot;);</span>
+<span class="nc" id="L106">                path = new File(&quot;byteclass/&quot;);</span>
 
-<span class="nc" id="L100">                file = new File(path, constituent + &quot;.class&quot;);</span>
+<span class="nc" id="L108">                file = new File(path, constituent + &quot;.class&quot;);</span>
             }
 
-<span class="nc" id="L103">            addConstituent(new URL(null, file.toURI().toURL().toExternalForm(), new BytesURLStreamHandler(b)));</span>
-<span class="nc" id="L104">        } catch (java.io.IOException e) {</span>
-<span class="nc" id="L105">            throw new ClassNotFoundException(&quot;Couldn't load byte stream.&quot;, e);</span>
-<span class="nc" id="L106">        }</span>
-<span class="nc" id="L107">    }</span>
+<span class="nc" id="L111">            addConstituent(new URL(null, file.toURI().toURL().toExternalForm(), new BytesURLStreamHandler(b)));</span>
+<span class="nc" id="L112">        } catch (java.io.IOException e) {</span>
+<span class="nc" id="L113">            throw new ClassNotFoundException(&quot;Couldn't load byte stream.&quot;, e);</span>
+<span class="nc" id="L114">        }</span>
+<span class="nc" id="L115">    }</span>
 
+    @Override
     public ClassRealm locateSourceRealm(String classname) {
-<span class="nc" id="L110">        return adapter.locateSourceRealm(classname);</span>
+<span class="nc" id="L119">        return adapter.locateSourceRealm(classname);</span>
     }
 
+    @Override
     public ClassLoader getClassLoader() {
-<span class="nc" id="L114">        return adapter.getClassLoader();</span>
+<span class="nc" id="L124">        return adapter.getClassLoader();</span>
     }
 
+    @Override
     public ClassRealm createChildRealm(String id) throws DuplicateRealmException {
-<span class="nc" id="L118">        return adapter.createChildRealm(id);</span>
+<span class="nc" id="L129">        return adapter.createChildRealm(id);</span>
     }
 
     // ----------------------------------------------------------------------
     // ClassLoader API
     // ----------------------------------------------------------------------
 
+    @Override
     public Class loadClass(String name) throws ClassNotFoundException {
-<span class="nc" id="L126">        return adapter.loadClass(name);</span>
+<span class="nc" id="L138">        return adapter.loadClass(name);</span>
     }
 
+    @Override
     public URL getResource(String name) {
-<span class="nc" id="L130">        return adapter.getResource(name);</span>
+<span class="nc" id="L143">        return adapter.getResource(name);</span>
     }
 
+    @Override
     public InputStream getResourceAsStream(String name) {
-<span class="nc" id="L134">        return adapter.getResourceAsStream(name);</span>
+<span class="nc" id="L148">        return adapter.getResourceAsStream(name);</span>
     }
 
+    @Override
     public Enumeration findResources(String name) throws IOException {
-<span class="nc" id="L138">        return adapter.findResources(name);</span>
+<span class="nc" id="L153">        return adapter.findResources(name);</span>
     }
 
+    @Override
     public void display() {
-<span class="nc" id="L142">        adapter.display();</span>
-<span class="nc" id="L143">    }</span>
+<span class="nc" id="L158">        adapter.display();</span>
+<span class="nc" id="L159">    }</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

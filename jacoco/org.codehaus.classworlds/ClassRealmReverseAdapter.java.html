@@ -32,7 +32,7 @@ import java.util.Enumeration;
  */
 @SuppressWarnings({&quot;unchecked&quot;, &quot;rawtypes&quot;})
 @Deprecated
-public class ClassRealmReverseAdapter extends org.codehaus.plexus.classworlds.realm.ClassRealm {
+public final class ClassRealmReverseAdapter extends org.codehaus.plexus.classworlds.realm.ClassRealm {
 
     public static ClassRealmReverseAdapter getInstance(ClassRealm oldRealm) {
 <span class="nc" id="L38">        return new ClassRealmReverseAdapter(oldRealm);</span>
@@ -45,81 +45,97 @@ public class ClassRealmReverseAdapter extends org.codehaus.plexus.classworlds.re
 <span class="nc" id="L45">        this.realm = oldRealm;</span>
 <span class="nc" id="L46">    }</span>
 
+    @Override
     public String getId() {
-<span class="nc" id="L49">        return realm.getId();</span>
+<span class="nc" id="L50">        return realm.getId();</span>
     }
 
+    @Override
     public org.codehaus.plexus.classworlds.ClassWorld getWorld() {
-<span class="nc" id="L53">        return ClassWorldReverseAdapter.getInstance(realm.getWorld());</span>
+<span class="nc" id="L55">        return ClassWorldReverseAdapter.getInstance(realm.getWorld());</span>
     }
 
+    @Override
     public void importFrom(String realmId, String pkgName)
             throws org.codehaus.plexus.classworlds.realm.NoSuchRealmException {
         try {
-<span class="nc" id="L59">            realm.importFrom(realmId, pkgName);</span>
-<span class="nc" id="L60">        } catch (NoSuchRealmException e) {</span>
-<span class="nc" id="L61">            throw new org.codehaus.plexus.classworlds.realm.NoSuchRealmException(getWorld(), e.getId());</span>
-<span class="nc" id="L62">        }</span>
-<span class="nc" id="L63">    }</span>
+<span class="nc" id="L62">            realm.importFrom(realmId, pkgName);</span>
+<span class="nc" id="L63">        } catch (NoSuchRealmException e) {</span>
+<span class="nc" id="L64">            throw new org.codehaus.plexus.classworlds.realm.NoSuchRealmException(getWorld(), e.getId());</span>
+<span class="nc" id="L65">        }</span>
+<span class="nc" id="L66">    }</span>
 
+    @Override
     public void addURL(URL constituent) {
-<span class="nc" id="L66">        realm.addConstituent(constituent);</span>
-<span class="nc" id="L67">    }</span>
+<span class="nc" id="L70">        realm.addConstituent(constituent);</span>
+<span class="nc" id="L71">    }</span>
 
     public org.codehaus.plexus.classworlds.realm.ClassRealm locateSourceRealm(String className) {
-<span class="nc" id="L70">        return getInstance(realm.locateSourceRealm(className));</span>
+<span class="nc" id="L74">        return getInstance(realm.locateSourceRealm(className));</span>
     }
 
+    @Override
     public void setParentRealm(org.codehaus.plexus.classworlds.realm.ClassRealm classRealm) {
-<span class="nc" id="L74">        realm.setParent(ClassRealmAdapter.getInstance(classRealm));</span>
-<span class="nc" id="L75">    }</span>
+<span class="nc" id="L79">        realm.setParent(ClassRealmAdapter.getInstance(classRealm));</span>
+<span class="nc" id="L80">    }</span>
 
+    @Override
     public org.codehaus.plexus.classworlds.realm.ClassRealm createChildRealm(String id)
             throws org.codehaus.plexus.classworlds.realm.DuplicateRealmException {
         try {
-<span class="nc" id="L80">            return getInstance(realm.createChildRealm(id));</span>
-<span class="nc" id="L81">        } catch (DuplicateRealmException e) {</span>
-<span class="nc" id="L82">            throw new org.codehaus.plexus.classworlds.realm.DuplicateRealmException(getWorld(), e.getId());</span>
+<span class="nc" id="L86">            return getInstance(realm.createChildRealm(id));</span>
+<span class="nc" id="L87">        } catch (DuplicateRealmException e) {</span>
+<span class="nc" id="L88">            throw new org.codehaus.plexus.classworlds.realm.DuplicateRealmException(getWorld(), e.getId());</span>
         }
     }
 
     public ClassLoader getClassLoader() {
-<span class="nc" id="L87">        return realm.getClassLoader();</span>
+<span class="nc" id="L93">        return realm.getClassLoader();</span>
     }
 
+    @Override
     public org.codehaus.plexus.classworlds.realm.ClassRealm getParentRealm() {
-<span class="nc" id="L91">        return getInstance(realm.getParent());</span>
+<span class="nc" id="L98">        return getInstance(realm.getParent());</span>
     }
 
+    @Override
     public URL[] getURLs() {
-<span class="nc" id="L95">        return realm.getConstituents();</span>
+<span class="nc" id="L103">        return realm.getConstituents();</span>
     }
 
+    @Override
     public Class loadClass(String name) throws ClassNotFoundException {
-<span class="nc" id="L99">        return realm.loadClass(name);</span>
+<span class="nc" id="L108">        return realm.loadClass(name);</span>
     }
 
+    @Override
     public URL getResource(String name) {
-<span class="nc" id="L103">        return realm.getResource(name);</span>
+<span class="nc" id="L113">        return realm.getResource(name);</span>
     }
 
+    @Override
     @SuppressWarnings(&quot;unchecked&quot;)
     public Enumeration findResources(String name) throws IOException {
-<span class="nc" id="L108">        return realm.findResources(name);</span>
+<span class="nc" id="L119">        return realm.findResources(name);</span>
     }
 
+    @Override
     public InputStream getResourceAsStream(String name) {
-<span class="nc" id="L112">        return realm.getResourceAsStream(name);</span>
+<span class="nc" id="L124">        return realm.getResourceAsStream(name);</span>
     }
 
+    @Override
     public void display() {
-<span class="nc" id="L116">        realm.display();</span>
-<span class="nc" id="L117">    }</span>
+<span class="nc" id="L129">        realm.display();</span>
+<span class="nc" id="L130">    }</span>
 
+    @Override
     public boolean equals(Object o) {
-<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (!(o instanceof ClassRealm)) return false;</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">        if (!(o instanceof ClassRealm)) {</span>
+<span class="nc" id="L135">            return false;</span>
+        }
 
-<span class="nc" id="L122">        return getId().equals(((ClassRealm) o).getId());</span>
+<span class="nc" id="L138">        return getId().equals(((ClassRealm) o).getId());</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

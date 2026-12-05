@@ -36,45 +36,48 @@ public class OsgiBundleStrategy extends AbstractStrategy {
 <span class="fc" id="L36">        super(realm);</span>
 <span class="fc" id="L37">    }</span>
 
+    @Override
     public Class&lt;?&gt; loadClass(String name) throws ClassNotFoundException {
-<span class="fc" id="L40">        Class&lt;?&gt; clazz = realm.loadClassFromImport(name);</span>
+<span class="fc" id="L41">        Class&lt;?&gt; clazz = realm.loadClassFromImport(name);</span>
 
-<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        if (clazz == null) {</span>
-<span class="fc" id="L43">            clazz = realm.loadClassFromSelf(name);</span>
-
-<span class="fc bfc" id="L45" title="All 2 branches covered.">            if (clazz == null) {</span>
-<span class="fc" id="L46">                clazz = realm.loadClassFromParent(name);</span>
-
-<span class="pc bpc" id="L48" title="1 of 2 branches missed.">                if (clazz == null) {</span>
-<span class="fc" id="L49">                    throw new ClassNotFoundException(name);</span>
-                }
-            }
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">        if (clazz == null) {</span>
+<span class="fc" id="L44">            clazz = realm.loadClassFromSelf(name);</span>
         }
 
-<span class="fc" id="L54">        return clazz;</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (clazz == null) {</span>
+<span class="fc" id="L48">            clazz = realm.loadClassFromParent(name);</span>
+        }
+
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (clazz == null) {</span>
+<span class="fc" id="L52">            throw new ClassNotFoundException(name);</span>
+        }
+
+<span class="fc" id="L55">        return clazz;</span>
     }
 
+    @Override
     public URL getResource(String name) {
-<span class="fc" id="L58">        URL resource = realm.loadResourceFromImport(name);</span>
+<span class="fc" id="L60">        URL resource = realm.loadResourceFromImport(name);</span>
 
-<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        if (resource == null) {</span>
-<span class="fc" id="L61">            resource = realm.loadResourceFromSelf(name);</span>
-
-<span class="fc bfc" id="L63" title="All 2 branches covered.">            if (resource == null) {</span>
-<span class="fc" id="L64">                resource = realm.loadResourceFromParent(name);</span>
-            }
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">        if (resource == null) {</span>
+<span class="fc" id="L63">            resource = realm.loadResourceFromSelf(name);</span>
         }
 
-<span class="fc" id="L68">        return resource;</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        if (resource == null) {</span>
+<span class="fc" id="L67">            resource = realm.loadResourceFromParent(name);</span>
+        }
+
+<span class="fc" id="L70">        return resource;</span>
     }
 
+    @Override
     @SuppressWarnings(&quot;RedundantThrows&quot;)
     public Enumeration&lt;URL&gt; getResources(String name) throws IOException {
-<span class="fc" id="L73">        Enumeration&lt;URL&gt; imports = realm.loadResourcesFromImport(name);</span>
-<span class="fc" id="L74">        Enumeration&lt;URL&gt; self = realm.loadResourcesFromSelf(name);</span>
-<span class="fc" id="L75">        Enumeration&lt;URL&gt; parent = realm.loadResourcesFromParent(name);</span>
+<span class="fc" id="L76">        Enumeration&lt;URL&gt; imports = realm.loadResourcesFromImport(name);</span>
+<span class="fc" id="L77">        Enumeration&lt;URL&gt; self = realm.loadResourcesFromSelf(name);</span>
+<span class="fc" id="L78">        Enumeration&lt;URL&gt; parent = realm.loadResourcesFromParent(name);</span>
 
-<span class="fc" id="L77">        return combineResources(imports, self, parent);</span>
+<span class="fc" id="L80">        return combineResources(imports, self, parent);</span>
     }
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

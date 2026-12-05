@@ -55,7 +55,7 @@ public class Configurator implements ConfigurationHandler {
      */
     private ClassRealm curRealm;
 
-<span class="pc" id="L58">    private ClassLoader foreignClassLoader = null;</span>
+    private ClassLoader foreignClassLoader;
 
     /**
      * Construct.
@@ -167,33 +167,38 @@ public class Configurator implements ConfigurationHandler {
 <span class="fc" id="L167">        }</span>
 <span class="fc" id="L168">    }</span>
 
+    @Override
     public void addImportFrom(String relamName, String importSpec) throws NoSuchRealmException {
-<span class="fc" id="L171">        curRealm.importFrom(relamName, importSpec);</span>
-<span class="fc" id="L172">    }</span>
+<span class="fc" id="L172">        curRealm.importFrom(relamName, importSpec);</span>
+<span class="fc" id="L173">    }</span>
 
+    @Override
     public void addLoadFile(File file) {
         try {
-<span class="fc" id="L176">            curRealm.addURL(file.toURI().toURL());</span>
-<span class="nc" id="L177">        } catch (MalformedURLException e) {</span>
+<span class="fc" id="L178">            curRealm.addURL(file.toURI().toURL());</span>
+<span class="nc" id="L179">        } catch (MalformedURLException e) {</span>
             // can't really happen... or can it?
-<span class="fc" id="L179">        }</span>
-<span class="fc" id="L180">    }</span>
+<span class="fc" id="L181">        }</span>
+<span class="fc" id="L182">    }</span>
 
+    @Override
     public void addLoadURL(URL url) {
-<span class="nc" id="L183">        curRealm.addURL(url);</span>
-<span class="nc" id="L184">    }</span>
+<span class="nc" id="L186">        curRealm.addURL(url);</span>
+<span class="nc" id="L187">    }</span>
 
+    @Override
     public void addRealm(String realmName) throws DuplicateRealmException {
-<span class="fc" id="L187">        curRealm = world.newRealm(realmName, foreignClassLoader);</span>
+<span class="fc" id="L191">        curRealm = world.newRealm(realmName, foreignClassLoader);</span>
 
         // Stash the configured realm for subsequent association processing.
-<span class="fc" id="L190">        configuredRealms.put(realmName, curRealm);</span>
-<span class="fc" id="L191">    }</span>
+<span class="fc" id="L194">        configuredRealms.put(realmName, curRealm);</span>
+<span class="fc" id="L195">    }</span>
 
+    @Override
     public void setAppMain(String mainClassName, String mainRealmName) {
-<span class="pc bpc" id="L194" title="1 of 2 branches missed.">        if (this.launcher != null) {</span>
-<span class="fc" id="L195">            this.launcher.setAppMain(mainClassName, mainRealmName);</span>
+<span class="pc bpc" id="L199" title="1 of 2 branches missed.">        if (this.launcher != null) {</span>
+<span class="fc" id="L200">            this.launcher.setAppMain(mainClassName, mainRealmName);</span>
         }
-<span class="fc" id="L197">    }</span>
+<span class="fc" id="L202">    }</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
