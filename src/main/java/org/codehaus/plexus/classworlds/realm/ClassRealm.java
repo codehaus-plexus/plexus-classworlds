@@ -64,7 +64,7 @@ public class ClassRealm extends URLClassLoader {
 
     private final Strategy strategy;
 
-    private ClassLoader parentClassLoader;
+    private volatile ClassLoader parentClassLoader;
 
     private final ConcurrentMap<String, Object> lockMap;
 
@@ -170,7 +170,8 @@ public class ClassRealm extends URLClassLoader {
     }
 
     public ClassRealm getParentRealm() {
-        return parentClassLoader instanceof ClassRealm ? (ClassRealm) parentClassLoader : null;
+        ClassLoader parent = parentClassLoader;
+        return parent instanceof ClassRealm ? (ClassRealm) parent : null;
     }
 
     public ClassRealm createChildRealm(String id) throws DuplicateRealmException {
