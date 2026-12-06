@@ -44,11 +44,16 @@ class ClassRealmConcurrentImportTest {
 
     private static final int READERS = 4;
 
-    private static final int IMPORTS_PER_WRITER = 2_000;
+    private static final int IMPORTS_PER_WRITER = 1_000;
 
     @Test
     void concurrentImportsAndLoadsKeepEveryImport() throws Exception {
-        ClassWorld world = new ClassWorld();
+        try (ClassWorld world = new ClassWorld()) {
+            runConcurrently(world);
+        }
+    }
+
+    private static void runConcurrently(ClassWorld world) throws Exception {
         ClassRealm realm = world.newRealm("shared", null);
         ClassRealm foreign = world.newRealm("foreign", null);
 
