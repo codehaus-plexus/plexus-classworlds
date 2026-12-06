@@ -34,9 +34,9 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.SortedSet;
-import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.ConcurrentSkipListSet;
 
 import org.codehaus.plexus.classworlds.ClassWorld;
 import org.codehaus.plexus.classworlds.strategy.Strategy;
@@ -60,7 +60,7 @@ public class ClassRealm extends URLClassLoader {
 
     private final SortedSet<Entry> foreignImports;
 
-    private SortedSet<Entry> parentImports;
+    private final SortedSet<Entry> parentImports;
 
     private final Strategy strategy;
 
@@ -83,7 +83,11 @@ public class ClassRealm extends URLClassLoader {
 
         this.id = id;
 
-        foreignImports = new TreeSet<>();
+        // Maven shares a plugin realm between the modules of a parallel build, so imports change while other
+        // threads load classes through the realm
+        foreignImports = new ConcurrentSkipListSet<>();
+
+        parentImports = new ConcurrentSkipListSet<>();
 
         strategy = StrategyFactory.getStrategy(this);
 
@@ -102,15 +106,11 @@ public class ClassRealm extends URLClassLoader {
     }
 
     public void importFromParent(String packageName) {
-        if (parentImports == null) {
-            parentImports = new TreeSet<>();
-        }
-
         parentImports.add(new Entry(null, packageName));
     }
 
     boolean isImportedFromParent(String name) {
-        if (parentImports != null && !parentImports.isEmpty()) {
+        if (!parentImports.isEmpty()) {
             for (Entry entry : parentImports) {
                 if (entry.matches(name)) {
                     return true;
@@ -342,7 +342,7 @@ public class ClassRealm extends URLClassLoader {
             out.println("import: " + entry);
         }
 
-        if (classRealm.parentImports != null) {
+        if (!classRealm.parentImports.isEmpty()) {
             out.println("Number of parent imports: " + classRealm.parentImports.size());
 
             for (Entry entry : classRealm.parentImports) {
