@@ -1,6 +1,7 @@
 package org.codehaus.plexus.classworlds.launcher;
 
 import java.io.File;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -122,6 +123,6 @@ class ConfigurationParserTest extends AbstractClassWorldsTestCase {
         public void addLoadFile(File file) {}
 
         @Override
-        public void addLoadURL(java.net.URL url) {}
+        public void addLoadURL(URL url) {}
     }
 }
