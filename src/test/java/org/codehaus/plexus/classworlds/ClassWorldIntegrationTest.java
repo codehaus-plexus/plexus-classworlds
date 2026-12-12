@@ -3,6 +3,7 @@ package org.codehaus.plexus.classworlds;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.Collection;
+import java.util.Iterator;
 
 import org.codehaus.plexus.classworlds.realm.ClassRealm;
 import org.codehaus.plexus.classworlds.realm.DuplicateRealmException;
@@ -38,7 +39,7 @@ class ClassWorldIntegrationTest {
         world.newRealm("realm3");
 
         Collection<ClassRealm> realms = world.getRealms();
-        java.util.Iterator<ClassRealm> iterator = realms.iterator();
+        Iterator<ClassRealm> iterator = realms.iterator();
         assertEquals("realm1", iterator.next().getId());
         assertEquals("realm2", iterator.next().getId());
         assertEquals("realm3", iterator.next().getId());

@@ -23,6 +23,8 @@ import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import org.codehaus.plexus.classworlds.AbstractClassWorldsTestCase;
 import org.codehaus.plexus.classworlds.ClassWorld;
@@ -213,7 +215,7 @@ class ClassRealmPackageTest extends AbstractClassWorldsTestCase {
         return probe.getMethod(name, parameterTypes);
     }
 
-    private static java.util.List<String> names(Package[] packages) {
-        return Arrays.stream(packages).map(Package::getName).collect(java.util.stream.Collectors.toList());
+    private static List<String> names(Package[] packages) {
+        return Arrays.stream(packages).map(Package::getName).collect(Collectors.toList());
     }
 }
