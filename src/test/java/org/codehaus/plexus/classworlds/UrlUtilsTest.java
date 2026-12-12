@@ -16,6 +16,7 @@ package org.codehaus.plexus.classworlds;
  * limitations under the License.
  */
 
+import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.Set;
@@ -90,8 +91,8 @@ class UrlUtilsTest {
 
     @Test
     void getURLsWithClassLoader() throws Exception {
-        URL url1 = new URL("file:/tmp/test1.jar");
-        URL url2 = new URL("file:/tmp/test2.jar");
+        URL url1 = URI.create("file:/tmp/test1.jar").toURL();
+        URL url2 = URI.create("file:/tmp/test2.jar").toURL();
         URL[] urls = {url1, url2};
 
         URLClassLoader classLoader = new URLClassLoader(urls);
@@ -116,7 +117,7 @@ class UrlUtilsTest {
 
     @Test
     void getURLsWithSingleURL() throws Exception {
-        URL url = new URL("file:/tmp/test.jar");
+        URL url = URI.create("file:/tmp/test.jar").toURL();
         URLClassLoader classLoader = new URLClassLoader(new URL[] {url});
 
         Set<URL> result = UrlUtils.getURLs(classLoader);
