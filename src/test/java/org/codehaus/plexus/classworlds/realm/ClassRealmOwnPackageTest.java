@@ -24,6 +24,7 @@ import javax.tools.ToolProvider;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -184,7 +185,7 @@ class ClassRealmOwnPackageTest {
         Path sources = Files.createDirectories(dir.resolve(name + "-src"));
         Path classes = Files.createDirectories(dir.resolve(name + "-classes"));
         Path source = sources.resolve(className + ".java");
-        Files.write(source, ("package a; public class " + className + " {}").getBytes("UTF-8"));
+        Files.write(source, ("package a; public class " + className + " {}").getBytes(StandardCharsets.UTF_8));
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
         assumeTrue(compiler != null, "these tests compile their jars and need a JDK, not a JRE");
         if (compiler.run(null, null, null, "-d", classes.toString(), source.toString()) != 0) {
