@@ -109,7 +109,7 @@ public class DefaultClassRealm implements ClassRealm {
             }
 
 <span class="nc" id="L111">            addConstituent(new URL(null, file.toURI().toURL().toExternalForm(), new BytesURLStreamHandler(b)));</span>
-<span class="nc" id="L112">        } catch (java.io.IOException e) {</span>
+<span class="nc" id="L112">        } catch (IOException e) {</span>
 <span class="nc" id="L113">            throw new ClassNotFoundException(&quot;Couldn't load byte stream.&quot;, e);</span>
 <span class="nc" id="L114">        }</span>
 <span class="nc" id="L115">    }</span>

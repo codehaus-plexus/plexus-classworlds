@@ -17,7 +17,7 @@ Plexus Classworlds,org.codehaus.classworlds,ClassWorldAdapter,95,0,2,0,24,0,8,0,
 Plexus Classworlds,org.codehaus.plexus.classworlds.realm,NoSuchRealmException,0,11,0,0,0,4,0,2,0,2
 Plexus Classworlds,org.codehaus.plexus.classworlds.realm,FilteredClassRealm,0,52,0,6,0,13,0,7,0,4
 Plexus Classworlds,org.codehaus.plexus.classworlds.realm,Entry,21,178,5,33,1,40,6,21,1,7
-Plexus Classworlds,org.codehaus.plexus.classworlds.realm,ClassRealm,401,817,53,105,83,196,45,91,9,48
+Plexus Classworlds,org.codehaus.plexus.classworlds.realm,ClassRealm,403,811,53,101,84,195,45,89,9,48
 Plexus Classworlds,org.codehaus.plexus.classworlds.realm,DuplicateRealmException,0,11,0,0,0,4,0,2,0,2
 Plexus Classworlds,org.codehaus.plexus.classworlds.strategy,OsgiBundleStrategy,0,74,2,8,0,20,2,7,0,4
 Plexus Classworlds,org.codehaus.plexus.classworlds.strategy,AbstractStrategy,3,41,0,4,1,13,1,6,1,4
