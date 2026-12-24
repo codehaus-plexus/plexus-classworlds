@@ -27,6 +27,8 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Properties;
 
 import org.codehaus.plexus.classworlds.realm.DuplicateRealmException;
@@ -336,6 +338,9 @@ public class ConfigurationParser {
         File[] matches = dir.listFiles((dir1, name) -> name.startsWith(prefix) && name.endsWith(suffix));
 
         if (matches != null) {
+            // listFiles has no defined order, and the order decides which of two duplicate classes wins
+            Arrays.sort(matches, Comparator.comparing(File::getName));
+
             for (File match : matches) {
                 handler.addLoadFile(match);
             }

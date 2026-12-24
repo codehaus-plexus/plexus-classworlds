@@ -92,6 +92,7 @@ classes in the realm: the only difference is that in case of absent source,
 `load` fails but `optionally` does not.
 Any loaded source that contain a star (`*`) in the file name is
 replaced by the list of files that match the filename prefix and suffix.
+The matches are loaded in file name order, uppercase before lowercase.
 System properties may be referred to using `${propname}` notation.
 The `load` and `optionally` directives are equivalent to the
 `addURL(..)` method of `ClassRealm`.
