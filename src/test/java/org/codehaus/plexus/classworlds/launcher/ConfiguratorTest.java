@@ -15,10 +15,12 @@ package org.codehaus.plexus.classworlds.launcher;
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 
 import org.codehaus.plexus.classworlds.AbstractClassWorldsTestCase;
@@ -326,5 +328,18 @@ class ConfiguratorTest extends AbstractClassWorldsTestCase {
             }
         }
         fail("URL (" + url + ") not found in array of URLs");
+    }
+
+    @Test
+    void loadBeforeRealm() throws Exception {
+        IllegalStateException e = assertThrows(IllegalStateException.class, () -> configure("load pom.xml\n"));
+        assertTrue(e.getMessage().endsWith("no [realm] is declared before it"), e.getMessage());
+
+        // a line that loads nothing stays accepted
+        configure("optionally does-not-exist/*.jar\n");
+    }
+
+    private void configure(String config) throws Exception {
+        configurator.configure(new ByteArrayInputStream(config.getBytes(StandardCharsets.UTF_8)));
     }
 }
