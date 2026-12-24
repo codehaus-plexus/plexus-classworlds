@@ -27,7 +27,7 @@ location is passed on the command-line.
 ```
 
 $JAVA_HOME/bin/java \
-    -classpath $APP_HOME/boot/plexus-classworlds-2.5.2.jar \
+    -classpath $APP_HOME/boot/plexus-classworlds-<version>.jar \
     -Dclassworlds.conf=$APP_HOME/etc/classworlds.conf \
     -Dapp.home=$APP_HOME \
     org.codehaus.plexus.classworlds.launcher.Launcher \
@@ -37,11 +37,14 @@ $JAVA_HOME/bin/java \
 
 # Configuration
 
+Lines that start with `#` are comments. In `main is`, `load` and `optionally` lines, and in the file name
+and values of a `set` directive, `${propname}` is replaced by the system property of that name.
+`${basedir}` falls back to the working directory when the property is not set.
+
 ## Entry Point Definition
 
-The entry-point class and realm must be specified
-using the `main is` directive before
-specifying realm definitions.
+The entry-point class and realm are specified with the `main is` directive, usually
+before the realm definitions.  A file can have only one.
 
 ```
 
@@ -51,7 +54,8 @@ main is com.werken.projectz.Server from app
 
 ## System Properties Definition
 
-System properties can be set before and after the entry point, but before realms:
+A `set` directive can appear anywhere in the file and applies to the lines after it. It does not change
+a property that already has a value:
 
 ```
 
@@ -68,6 +72,9 @@ following the realm header are considered directives for
 that realm.  The realm definition continues either until
 another realm is defined or until the end of the file is
 reached.
+
+A dot in a realm name links it to a parent: `app.plugin` gets the realm `app` as its parent, if the file
+defines `app`. Classes that `app.plugin` neither imports nor finds in its own sources are loaded from `app`.
 
 ```
 
@@ -109,7 +116,7 @@ The `import` directive specifies that certain
 packages should be imported and loaded by way of another
 realm.  The `import` directive is equivalent
 to the `importFrom(..)` method of
-`ClassRealm`.
+`ClassRealm`.  The realm that is imported from must be defined earlier in the file.
 
 ```
 

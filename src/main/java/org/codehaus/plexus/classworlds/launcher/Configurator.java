@@ -101,8 +101,8 @@ public class Configurator implements ConfigurationHandler {
      * @throws MalformedURLException   If the config file contains invalid URLs.
      * @throws ConfigurationException  If the config file is corrupt.
      * @throws org.codehaus.plexus.classworlds.realm.DuplicateRealmException If the config file defines two realms with the same id.
-     * @throws org.codehaus.plexus.classworlds.realm.NoSuchRealmException    If the config file defines a main entry point in
-     *                                 a non-existent realm.
+     * @throws org.codehaus.plexus.classworlds.realm.NoSuchRealmException    If the config file imports from a realm
+     *                                 that is not defined yet.
      */
     public void configure(InputStream is)
             throws IOException, ConfigurationException, DuplicateRealmException, NoSuchRealmException {

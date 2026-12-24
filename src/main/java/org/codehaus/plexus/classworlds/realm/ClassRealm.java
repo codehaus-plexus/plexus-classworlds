@@ -198,8 +198,8 @@ public class ClassRealm extends URLClassLoader {
     }
 
     // ----------------------------------------------------------------------
-    // We delegate to the Strategy here so that we can change the behavior
-    // of any existing ClassRealm.
+    // The base class loader is asked first, then the Strategy: imports, own
+    // class path, parent.
     // ----------------------------------------------------------------------
 
     @Override
@@ -284,6 +284,10 @@ public class ClassRealm extends URLClassLoader {
         }
     }
 
+    /**
+     * Returns a resource of the base class loader or of this realm's own URLs, and only then one that an import or the
+     * parent provides. This differs from {@link #loadClass(String)}, which takes an imported class before the realm's own one.
+     */
     @Override
     public URL getResource(String name) {
         URL resource = super.getResource(name);
@@ -489,8 +493,10 @@ public class ClassRealm extends URLClassLoader {
     // ---------------------------------------------------------------------------------------------
 
     /**
-     * Realms whose package lookup is running on the current thread. Imports and parents may form cycles, which class
-     * loading never walks for a missing package but {@link Package#getPackage(String)} does.
+     * Realms whose package lookup is running on the current thread. Imports and parents may form cycles, so
+     * {@link Package#getPackage(String)} has to remember where it has been. Class loading has no such guard: realms
+     * that import a package from each other overflow the stack for a class of that package that is not loaded yet and
+     * that the base class loader does not have.
      */
     private static final ThreadLocal<Set<ClassRealm>> PACKAGE_LOOKUPS = new ThreadLocal<>();
 

@@ -36,8 +36,8 @@ public class Launcher extends org.codehaus.plexus.classworlds.launcher.Launcher 
 
     /**
      * Launch the launcher from the command line.
-     * Will exit using System.exit with an exit code of 0 for success, 100 if there was an unknown exception,
-     * or some other code for an application error.
+     * Will exit using System.exit with an exit code of 0 for success, 100 if there was an exception, or the value
+     * that the application's main method returned. An {@link Error} is not caught, so the JVM exits with code 1.
      *
      * @param args The application command-line arguments.
      */

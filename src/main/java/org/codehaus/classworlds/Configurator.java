@@ -71,8 +71,8 @@ public class Configurator {
      * @throws MalformedURLException   If the config file contains invalid URLs.
      * @throws ConfigurationException  If the config file is corrupt.
      * @throws DuplicateRealmException If the config file defines two realms with the same id.
-     * @throws NoSuchRealmException    If the config file defines a main entry point in
-     *                                 a non-existent realm.
+     * @throws NoSuchRealmException    If the config file imports from a realm that is not
+     *                                 defined yet.
      */
     public void configure(InputStream is)
             throws IOException, MalformedURLException, ConfigurationException, DuplicateRealmException,
