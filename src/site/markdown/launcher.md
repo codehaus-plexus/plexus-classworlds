@@ -59,6 +59,8 @@ set <property> [[using <properties filename>]] [[default <default value>]]
 
 ```
 
+A `set` directive needs a `using` clause, a `default` clause or both.
+
 ## Realm Definitions
 
 At least one **Classworlds** realm must be defined
@@ -86,6 +88,7 @@ reached.
 Within a realm definition, three directives are available:
 `load`, `optionally` and `import`.
 
+A wildcard pattern without a directory is matched in the working directory.
 The `load` and `optionally`
 directives specify a class source to be used for loading
 classes in the realm: the only difference is that in case of absent source,

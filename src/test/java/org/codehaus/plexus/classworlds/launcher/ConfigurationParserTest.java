@@ -1,7 +1,9 @@
 package org.codehaus.plexus.classworlds.launcher;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -156,5 +158,48 @@ class ConfigurationParserTest extends AbstractClassWorldsTestCase {
 
         @Override
         public void addLoadURL(URL url) {}
+    }
+
+    @Test
+    void setWithoutUsingOrDefault() {
+        assertConfigurationError("set classworlds.test.unset", "Missing using or default clause");
+        assertConfigurationError("set classworlds.test.unset default", "Missing using or default clause");
+    }
+
+    @Test
+    void globWithoutDirectory() throws Exception {
+        List<File> loaded = new ArrayList<>();
+        ConfigurationHandler handler = new ConfigurationHandler() {
+            @Override
+            public void setAppMain(String mainClassName, String mainRealmName) {}
+
+            @Override
+            public void addRealm(String realmName) {}
+
+            @Override
+            public void addImportFrom(String relamName, String importSpec) {}
+
+            @Override
+            public void addLoadFile(File file) {
+                loaded.add(file);
+            }
+
+            @Override
+            public void addLoadURL(URL url) {}
+        };
+
+        parse(handler, "[app]\nload *.xml");
+
+        assertTrue(loaded.contains(new File("pom.xml").getAbsoluteFile()), loaded.toString());
+    }
+
+    private void assertConfigurationError(String config, String message) {
+        ConfigurationException e = assertThrows(ConfigurationException.class, () -> parse(null, config));
+        assertTrue(e.getMessage().startsWith(message), e.getMessage());
+    }
+
+    private void parse(ConfigurationHandler handler, String config) throws Exception {
+        new ConfigurationParser(handler, System.getProperties())
+                .parse(new ByteArrayInputStream(config.getBytes(StandardCharsets.UTF_8)));
     }
 }

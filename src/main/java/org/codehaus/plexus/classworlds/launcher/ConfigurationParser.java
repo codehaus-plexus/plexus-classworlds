@@ -169,6 +169,10 @@ public class ConfigurationParser {
                                 }
                             }
 
+                            if (property == null) {
+                                throw new ConfigurationException("Missing using or default clause", lineNo, line);
+                            }
+
                             String value = systemProperties.getProperty(property);
 
                             if (value != null) {
@@ -320,6 +324,10 @@ public class ConfigurationParser {
         File globFile = new File(line);
 
         File dir = globFile.getParentFile();
+        if (dir == null) {
+            // a pattern without a directory is relative to the working directory, like a plain file name
+            dir = new File("").getAbsoluteFile();
+        }
         if (!dir.exists()) {
             if (optionally) {
                 return;
