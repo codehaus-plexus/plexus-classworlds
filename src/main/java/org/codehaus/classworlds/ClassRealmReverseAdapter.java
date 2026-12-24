@@ -34,6 +34,10 @@ import java.util.Enumeration;
 @Deprecated
 public final class ClassRealmReverseAdapter extends org.codehaus.plexus.classworlds.realm.ClassRealm {
 
+    static {
+        registerAsParallelCapable();
+    }
+
     public static ClassRealmReverseAdapter getInstance(ClassRealm oldRealm) {
         return new ClassRealmReverseAdapter(oldRealm);
     }
