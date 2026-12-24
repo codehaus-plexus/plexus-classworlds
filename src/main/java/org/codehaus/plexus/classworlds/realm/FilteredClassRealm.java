@@ -31,6 +31,11 @@ import org.codehaus.plexus.classworlds.ClassWorld;
  * Only supposed to be called from {@link ClassWorld}.
  */
 public class FilteredClassRealm extends ClassRealm {
+    static {
+        // not inherited from ClassRealm; without it, realms that import from each other can deadlock
+        registerAsParallelCapable();
+    }
+
     private final Predicate<String> filter;
 
     /**
