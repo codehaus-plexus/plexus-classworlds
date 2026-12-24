@@ -71,12 +71,13 @@ public final class ClassRealmReverseAdapter extends org.codehaus.plexus.classwor
     }
 
     public org.codehaus.plexus.classworlds.realm.ClassRealm locateSourceRealm(String className) {
-        return getInstance(realm.locateSourceRealm(className));
+        ClassRealm source = realm.locateSourceRealm(className);
+        return source == null ? null : getInstance(source);
     }
 
     @Override
     public void setParentRealm(org.codehaus.plexus.classworlds.realm.ClassRealm classRealm) {
-        realm.setParent(ClassRealmAdapter.getInstance(classRealm));
+        realm.setParent(classRealm == null ? null : ClassRealmAdapter.getInstance(classRealm));
     }
 
     @Override
@@ -95,7 +96,8 @@ public final class ClassRealmReverseAdapter extends org.codehaus.plexus.classwor
 
     @Override
     public org.codehaus.plexus.classworlds.realm.ClassRealm getParentRealm() {
-        return getInstance(realm.getParent());
+        ClassRealm parent = realm.getParent();
+        return parent == null ? null : getInstance(parent);
     }
 
     @Override
