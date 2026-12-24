@@ -57,6 +57,13 @@ logComponentRealm.importFrom( "container",
 
 ```
 
+If a realm already imports a package name, a second `importFrom` of the same name is ignored, even
+from another realm.
+
+`loadClass( name )` takes an imported class before the realm's own one. `getResource( name )` is
+different: it returns a resource of the base class loader or of the realm's own URLs before an
+imported one.
+
 Package lookups follow the same import rules as class loading. A realm reports a package through
 `Package.getPackage( name )` and its own `getPackages()` when the package is imported from another realm
 or from the parent class loader, including a package that is reached only by importing one of its
@@ -69,7 +76,7 @@ and used.
 
 Class containerClass = containerRealm.loadClass( CONTAINER_CLASSNAME );
 MyContainer container = (MyContainer) containerClass.newInstance();
-Thread.currentThread().setContextClassLoader( containerRealm.getClassLoader() );
+Thread.currentThread().setContextClassLoader( containerRealm );
 container.run();
 
 ```

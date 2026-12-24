@@ -106,8 +106,8 @@ public class Launcher {
      * @throws ConfigurationException  If the config file is corrupt.
      * @throws org.codehaus.plexus.classworlds.realm.DuplicateRealmException If the config file defines two realms
      *                                 with the same id.
-     * @throws org.codehaus.plexus.classworlds.realm.NoSuchRealmException    If the config file defines a main entry
-     *                                 point in a non-existent realm.
+     * @throws org.codehaus.plexus.classworlds.realm.NoSuchRealmException    If the config file imports from a realm
+     *                                 that is not defined yet.
      */
     public void configure(InputStream is)
             throws IOException, ConfigurationException, DuplicateRealmException, NoSuchRealmException {
@@ -304,8 +304,8 @@ public class Launcher {
 
     /**
      * Launch the launcher from the command line.
-     * Will exit using System.exit with an exit code of 0 for success, 100 if there was an unknown exception,
-     * or some other code for an application error.
+     * Will exit using System.exit with an exit code of 0 for success, 100 if there was an exception, or the value
+     * that the application's main method returned. An {@link Error} is not caught, so the JVM exits with code 1.
      *
      * @param args The application command-line arguments.
      */
