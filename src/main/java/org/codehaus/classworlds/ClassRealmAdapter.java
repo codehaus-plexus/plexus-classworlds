@@ -105,11 +105,12 @@ public final class ClassRealmAdapter implements ClassRealm {
 
     @Override
     public ClassRealm getParent() {
-        return ClassRealmAdapter.getInstance(realm.getParentRealm());
+        return getParentRealm();
     }
 
     public ClassRealm getParentRealm() {
-        return ClassRealmAdapter.getInstance(realm.getParentRealm());
+        org.codehaus.plexus.classworlds.realm.ClassRealm parent = realm.getParentRealm();
+        return parent == null ? null : ClassRealmAdapter.getInstance(parent);
     }
 
     @Override
@@ -149,6 +150,11 @@ public final class ClassRealmAdapter implements ClassRealm {
         }
 
         return getId().equals(((ClassRealm) o).getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return getId().hashCode();
     }
 
     /**
