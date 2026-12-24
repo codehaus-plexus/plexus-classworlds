@@ -22,6 +22,38 @@ class ConfigurationParserTest extends AbstractClassWorldsTestCase {
     final ConfigurationParser configurator = new ConfigurationParser(null, System.getProperties());
 
     @Test
+    void globLoadsInFileNameOrder(@TempDir Path dir) throws Exception {
+        List<String> names = Arrays.asList("B.jar", "a.jar", "c.jar", "d.jar", "maven-a.jar", "maven-z.jar");
+        // creation order differs from name order both ways, to catch a listing in either order
+        for (String name : Arrays.asList("c.jar", "maven-z.jar", "a.jar", "maven-a.jar", "d.jar", "B.jar")) {
+            Files.createFile(dir.resolve(name));
+        }
+        List<String> loaded = new ArrayList<>();
+        ConfigurationHandler handler = new ConfigurationHandler() {
+            @Override
+            public void setAppMain(String mainClassName, String mainRealmName) {}
+
+            @Override
+            public void addRealm(String realmName) {}
+
+            @Override
+            public void addImportFrom(String relamName, String importSpec) {}
+
+            @Override
+            public void addLoadFile(File file) {
+                loaded.add(file.getName());
+            }
+
+            @Override
+            public void addLoadURL(URL url) {}
+        };
+
+        new ConfigurationParser(handler, System.getProperties()).loadGlob(dir + File.separator + "*.jar", false);
+
+        assertEquals(names, loaded);
+    }
+
+    @Test
     void filterUnterminated() {
         ConfigurationException e =
                 assertThrows(ConfigurationException.class, () -> this.configurator.filter("${cheese"));
