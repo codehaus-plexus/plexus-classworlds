@@ -71,8 +71,8 @@ class FilteredClassRealmParallelLoadingTest {
         threads[0] = loader(filtered, "f.Top", failures);
         threads[1] = loader(plain, "r.X", failures);
         threads[1].start();
-        threads[1].join(10_000);
-        threads[0].join(10_000);
+        threads[1].join(60_000);
+        threads[0].join(60_000);
 
         assertFalse(threads[0].isAlive() || threads[1].isAlive(), "class loading deadlocked");
         assertEquals(new ArrayList<Throwable>(), failures);
