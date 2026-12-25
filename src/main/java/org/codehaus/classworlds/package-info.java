@@ -11,8 +11,8 @@
  * using Sisu, including all Maven 3+ builds.</p>
  *
  * <p>PR #141 removed this package and had to be reverted immediately (commit 223416e).
- * See {@code COMPATIBILITY.md} for details on what Sisu references and what preconditions
- * must be satisfied before any future removal.</p>
+ * It can go only in a major version, once a Sisu release without these references is in the
+ * Maven versions people use.</p>
  *
  * @deprecated Use {@code org.codehaus.plexus.classworlds} for new code.
  */

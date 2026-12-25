@@ -3,8 +3,8 @@
 `org.codehaus.plexus:plexus-classworlds` (`bundle` packaging) is the classloader framework Maven
 starts with: realms form a graph that imports specific packages from one another, and the launcher
 builds those realms from a configuration file before invoking an application's `main`.
-`COMPATIBILITY.md` explains why the legacy `org.codehaus.classworlds` classes must stay for Sisu's
-`ClassRealmConverter`; treat that as a binary contract, not dead code. Requires Java 8 or later
+The legacy `org.codehaus.classworlds` classes must stay for Sisu's `ClassRealmConverter` (see the
+package's Javadoc); treat that as a binary contract, not dead code. Requires Java 8 or later
 (`javaVersion` 8 from the `plexus` parent), and the JAR sets
 `Automatic-Module-Name: org.codehaus.plexus.classworlds`; keep that name stable.
 
@@ -30,8 +30,8 @@ same pull request. A refactor with no visible effect needs none.
 - Realm or `ClassWorld` API behavior: its Javadoc, and `src/site/markdown/apiusage.md`. This includes
   which packages and classes a realm sees through imports and its parent.
 - Launcher configuration syntax or startup behavior: `src/site/markdown/launcher.md`.
-- The overview, or the legacy `org.codehaus.classworlds` layer: `src/site/markdown/index.md` and
-  `COMPATIBILITY.md`; keep the Backward Compatibility section of `README.md` in step.
+- The overview, or the legacy `org.codehaus.classworlds` layer: `src/site/markdown/index.md`; keep
+  the Backward Compatibility section of `README.md` in step.
 - A page added or removed: the menu in `src/site/site.xml`.
 - The Java requirement, or how to build and release: `README.md`.
 - A new convention, build gate or test fixture: this file.
