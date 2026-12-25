@@ -96,13 +96,13 @@ Only the name before the last dot counts: `a.b.c` gets no parent if the file def
 Within a realm definition, three directives are available:
 `load`, `optionally` and `import`.
 
-A wildcard pattern without a directory is matched in the working directory.
 The `load` and `optionally`
 directives specify a class source to be used for loading
 classes in the realm: the only difference is that in case of absent source,
 `load` fails but `optionally` does not.
 Any loaded source that contain a star (`*`) in the file name is
 replaced by the list of files that match the filename prefix and suffix.
+The path needs a directory: `./*.jar` matches in the working directory.
 The matches are loaded in file name order, uppercase before lowercase.
 System properties may be referred to using `${propname}` notation.
 The `load` and `optionally` directives are equivalent to the

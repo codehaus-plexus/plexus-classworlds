@@ -25,10 +25,15 @@ import java.io.InputStreamReader;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryIteratorException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Properties;
 
 import org.codehaus.plexus.classworlds.realm.DuplicateRealmException;
@@ -65,6 +70,11 @@ public class ConfigurationParser {
     private final ConfigurationHandler handler;
 
     private final Properties systemProperties;
+
+    /**
+     * What to throw if the current line loads something: set while the first realm is still missing.
+     */
+    private ConfigurationException missingRealm;
 
     public ConfigurationParser(ConfigurationHandler handler, Properties systemProperties) {
         this.handler = handler;
@@ -253,16 +263,19 @@ public class ConfigurationParser {
 
                             constituent = filter(constituent);
 
+                            missingRealm = curRealm == null
+                                    ? new ConfigurationException("Unhandled load", lineNo, line)
+                                    : null;
+
                             if (constituent.contains("*")) {
+                                checkGlob(constituent, lineNo, line);
                                 loadGlob(constituent, false /*not optionally*/);
                             } else {
-                                File file = new File(constituent);
-
-                                if (file.exists()) {
-                                    handler.addLoadFile(file);
+                                if (exists(constituent)) {
+                                    addLoadFile(new File(constituent));
                                 } else {
                                     try {
-                                        handler.addLoadURL(new URL(constituent));
+                                        addLoadURL(new URL(constituent));
                                     } catch (MalformedURLException e) {
                                         throw new FileNotFoundException(constituent);
                                     }
@@ -280,16 +293,19 @@ public class ConfigurationParser {
 
                             constituent = filter(constituent);
 
+                            missingRealm = curRealm == null
+                                    ? new ConfigurationException("Unhandled optionally", lineNo, line)
+                                    : null;
+
                             if (constituent.contains("*")) {
+                                checkGlob(constituent, lineNo, line);
                                 loadGlob(constituent, true /*optionally*/);
                             } else {
-                                File file = new File(constituent);
-
-                                if (file.exists()) {
-                                    handler.addLoadFile(file);
+                                if (exists(constituent)) {
+                                    addLoadFile(new File(constituent));
                                 } else {
                                     try {
-                                        handler.addLoadURL(new URL(constituent));
+                                        addLoadURL(new URL(constituent));
                                     } catch (MalformedURLException e) {
                                         // swallow
                                     }
@@ -304,6 +320,8 @@ public class ConfigurationParser {
                         throw new ConfigurationException("Unhandled configuration", lineNo, line);
                 }
             }
+        } finally {
+            missingRealm = null;
         }
     }
 
@@ -316,23 +334,24 @@ public class ConfigurationParser {
      *                               a valid path element.
      * @throws FileNotFoundException If the line does not represent
      *                               a valid path element in the filesystem.
-     * @throws ConfigurationException will never occur (thrown for backwards compatibility)
+     * @throws ConfigurationException If a file matches before the first realm is defined.
      */
-    @SuppressWarnings("RedundantThrows")
     protected void loadGlob(String line, boolean optionally)
             throws MalformedURLException, FileNotFoundException, ConfigurationException {
+        // File only splits the pattern: Path does not accept a * on Windows
         File globFile = new File(line);
 
-        File dir = globFile.getParentFile();
-        if (dir == null) {
-            // a pattern without a directory is relative to the working directory, like a plain file name
-            dir = new File("").getAbsoluteFile();
-        }
-        if (!dir.exists()) {
+        String dirName = globFile.getParent();
+        if (!exists(dirName)) {
             if (optionally) {
                 return;
             }
-            throw new FileNotFoundException(dir.toString());
+            throw new FileNotFoundException(dirName);
+        }
+
+        Path dir = Paths.get(dirName);
+        if (!Files.isDirectory(dir)) {
+            return;
         }
 
         String localName = globFile.getName();
@@ -343,15 +362,65 @@ public class ConfigurationParser {
 
         final String suffix = localName.substring(starLoc + 1);
 
-        File[] matches = dir.listFiles((dir1, name) -> name.startsWith(prefix) && name.endsWith(suffix));
-
-        if (matches != null) {
-            // listFiles has no defined order, and the order decides which of two duplicate classes wins
-            Arrays.sort(matches, Comparator.comparing(File::getName));
-
-            for (File match : matches) {
-                handler.addLoadFile(match);
+        List<Path> matches = new ArrayList<>();
+        try (DirectoryStream<Path> files = Files.newDirectoryStream(dir, file -> {
+            String name = file.getFileName().toString();
+            return name.startsWith(prefix) && name.endsWith(suffix);
+        })) {
+            files.forEach(matches::add);
+        } catch (IOException | DirectoryIteratorException e) {
+            if (optionally) {
+                return;
             }
+            FileNotFoundException unreadable = new FileNotFoundException("Cannot list " + dir + ": " + e);
+            unreadable.initCause(e);
+            throw unreadable;
+        }
+
+        // a directory stream has no defined order, and the order decides which of two duplicate classes wins
+        matches.sort(Comparator.comparing(file -> file.getFileName().toString()));
+
+        for (Path match : matches) {
+            addLoadFile(match.toFile());
+        }
+    }
+
+    /**
+     * @return whether the text is the path of an existing file; a URL, for example, is not a valid path on Windows
+     */
+    private static boolean exists(String path) {
+        try {
+            // File normalizes the /C:/dir form of a Windows path, which Path does not accept
+            return !path.isEmpty() && Files.exists(new File(path).toPath());
+        } catch (InvalidPathException e) {
+            return false;
+        }
+    }
+
+    private static void checkGlob(String glob, int lineNo, String line) throws ConfigurationException {
+        File globFile = new File(glob);
+        String dir = globFile.getParent();
+        if (dir == null) {
+            throw new ConfigurationException("Missing directory in wildcard path", lineNo, line);
+        }
+        if (exists(dir) && !globFile.getName().contains("*")) {
+            throw new ConfigurationException("Missing wildcard in file name", lineNo, line);
+        }
+    }
+
+    private void addLoadFile(File file) throws ConfigurationException {
+        checkRealm();
+        handler.addLoadFile(file);
+    }
+
+    private void addLoadURL(URL url) throws ConfigurationException {
+        checkRealm();
+        handler.addLoadURL(url);
+    }
+
+    private void checkRealm() throws ConfigurationException {
+        if (missingRealm != null) {
+            throw missingRealm;
         }
     }
 
@@ -396,7 +465,7 @@ public class ConfigurationParser {
 
             /* do our best if we are not running from surefire */
             if ("basedir".equals(propName) && (propValue == null || propValue.isEmpty())) {
-                propValue = new File("").getAbsolutePath();
+                propValue = Paths.get("").toAbsolutePath().toString();
             }
 
             if (propValue == null) {

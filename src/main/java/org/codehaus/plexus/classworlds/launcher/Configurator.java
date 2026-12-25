@@ -174,7 +174,6 @@ public class Configurator implements ConfigurationHandler {
 
     @Override
     public void addLoadFile(File file) {
-        checkRealm(file);
         try {
             curRealm.addURL(file.toURI().toURL());
         } catch (MalformedURLException e) {
@@ -184,14 +183,7 @@ public class Configurator implements ConfigurationHandler {
 
     @Override
     public void addLoadURL(URL url) {
-        checkRealm(url);
         curRealm.addURL(url);
-    }
-
-    private void checkRealm(Object constituent) {
-        if (curRealm == null) {
-            throw new IllegalStateException("Cannot load " + constituent + ": no [realm] is declared before it");
-        }
     }
 
     @Override
