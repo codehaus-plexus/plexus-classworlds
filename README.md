@@ -48,8 +48,8 @@ Removing this package causes `ClassNotFoundException` at runtime for any applica
 PR #141 removed this package and had to be reverted immediately (see commit 223416e).
 
 New code should use the `org.codehaus.plexus.classworlds` package.
-See [COMPATIBILITY.md](COMPATIBILITY.md) for the full picture, including what Sisu references
-and what is required before any future removal can be considered.
+The legacy package can go only in a major version, once a Sisu release without these references is
+in the Maven versions people use.
 
 ## Documentation
 

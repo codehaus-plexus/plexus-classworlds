@@ -49,5 +49,3 @@ And for seamless transition from [older **Classworlds** up to 1.1](https://githu
 [a compatibility layer](apidocs/index.html?org/codehaus/classworlds/package-summary.html).
 This package is deprecated for new code but must remain on the classpath because
 `org.eclipse.sisu:org.eclipse.sisu.plexus` references it in its compiled bytecode.
-See [COMPATIBILITY.md](https://github.com/codehaus-plexus/plexus-classworlds/blob/master/COMPATIBILITY.md)
-for details.

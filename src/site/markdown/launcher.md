@@ -77,6 +77,7 @@ reached.
 
 A dot in a realm name links it to a parent: `app.plugin` gets the realm `app` as its parent, if the file
 defines `app`. Classes that `app.plugin` neither imports nor finds in its own sources are loaded from `app`.
+Only the name before the last dot counts: `a.b.c` gets no parent if the file defines `a` but not `a.b`.
 
 ```
 
