@@ -2,6 +2,8 @@ package org.codehaus.plexus.classworlds.launcher;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -18,6 +20,7 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 class ConfigurationParserTest extends AbstractClassWorldsTestCase {
 
@@ -167,39 +170,56 @@ class ConfigurationParserTest extends AbstractClassWorldsTestCase {
     }
 
     @Test
-    void globWithoutDirectory() throws Exception {
-        List<File> loaded = new ArrayList<>();
-        ConfigurationHandler handler = new ConfigurationHandler() {
-            @Override
-            public void setAppMain(String mainClassName, String mainRealmName) {}
+    void globWithoutDirectory() {
+        assertConfigurationError("[app]\nload *.jar", "Missing directory in wildcard path (2): load *.jar");
+        assertConfigurationError("[app]\noptionally *.jar", "Missing directory in wildcard path (2): optionally *.jar");
+    }
 
-            @Override
-            public void addRealm(String realmName) {}
+    @Test
+    void globInDirectoryName(@TempDir Path dir) throws Exception {
+        assumeFalse(File.separatorChar == '\\', "Windows does not allow * in a file name");
+        Path libs = Files.createDirectory(dir.resolve("li*b"));
 
-            @Override
-            public void addImportFrom(String relamName, String importSpec) {}
+        assertConfigurationError("[app]\nload " + libs + "/x.jar", "Missing wildcard in file name (2)");
+    }
 
-            @Override
-            public void addLoadFile(File file) {
-                loaded.add(file);
-            }
+    @Test
+    void globInRegularFile(@TempDir Path dir) throws Exception {
+        Path file = Files.createFile(dir.resolve("file"));
 
-            @Override
-            public void addLoadURL(URL url) {}
-        };
+        parse("[app]\nload " + file + "/*.jar");
+    }
 
-        parse(handler, "[app]\nload *.xml");
+    @Test
+    void loadWithSlashBeforeDrive(@TempDir Path dir) throws Exception {
+        String path = Files.createFile(dir.resolve("a.jar")).toString().replace('\\', '/');
 
-        assertTrue(loaded.contains(new File("pom.xml").getAbsoluteFile()), loaded.toString());
+        // as URL.getPath() returns it on Windows; a missing file would fail
+        parse("[app]\nload /" + path);
+    }
+
+    @Test
+    void loadWithoutPath() {
+        assertThrows(FileNotFoundException.class, () -> parse("[app]\nload"));
+    }
+
+    @Test
+    void globAfterFailedParse(@TempDir Path dir) throws Exception {
+        Path jar = Files.createFile(dir.resolve("a.jar"));
+        ConfigurationParser parser = new ConfigurationParser(new NoopConfigurationHandler() {}, System.getProperties());
+        InputStream config = new ByteArrayInputStream(("load " + jar).getBytes(StandardCharsets.UTF_8));
+        assertThrows(ConfigurationException.class, () -> parser.parse(config));
+
+        parser.loadGlob(dir + "/*.jar", false);
     }
 
     private void assertConfigurationError(String config, String message) {
-        ConfigurationException e = assertThrows(ConfigurationException.class, () -> parse(null, config));
+        ConfigurationException e = assertThrows(ConfigurationException.class, () -> parse(config));
         assertTrue(e.getMessage().startsWith(message), e.getMessage());
     }
 
-    private void parse(ConfigurationHandler handler, String config) throws Exception {
-        new ConfigurationParser(handler, System.getProperties())
+    private void parse(String config) throws Exception {
+        new ConfigurationParser(new NoopConfigurationHandler() {}, System.getProperties())
                 .parse(new ByteArrayInputStream(config.getBytes(StandardCharsets.UTF_8)));
     }
 }

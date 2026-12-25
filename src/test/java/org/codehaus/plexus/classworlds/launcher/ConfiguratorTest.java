@@ -332,11 +332,19 @@ class ConfiguratorTest extends AbstractClassWorldsTestCase {
 
     @Test
     void loadBeforeRealm() throws Exception {
-        IllegalStateException e = assertThrows(IllegalStateException.class, () -> configure("load pom.xml\n"));
-        assertTrue(e.getMessage().endsWith("no [realm] is declared before it"), e.getMessage());
+        assertConfigurationError("\nload pom.xml", "Unhandled load (2): load pom.xml");
+        assertConfigurationError("load ./*.xml", "Unhandled load (1): load ./*.xml");
+        assertConfigurationError("load file:pom.xml", "Unhandled load (1): load file:pom.xml");
+        assertConfigurationError("optionally pom.xml", "Unhandled optionally (1): optionally pom.xml");
 
         // a line that loads nothing stays accepted
         configure("optionally does-not-exist/*.jar\n");
+        configure("load ./*.does-not-exist\n");
+    }
+
+    private void assertConfigurationError(String config, String message) {
+        ConfigurationException e = assertThrows(ConfigurationException.class, () -> configure(config));
+        assertEquals(message, e.getMessage());
     }
 
     private void configure(String config) throws Exception {
