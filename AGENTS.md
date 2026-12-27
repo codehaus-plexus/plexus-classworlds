@@ -10,6 +10,9 @@ package's Javadoc); treat that as a binary contract, not dead code. Requires Jav
 
 ## Build and test
 
+For class loading fixes, give the realm hierarchy and assert which realm supplied the class or
+resource.
+
 - `mvn verify` builds. CI calls the shared `codehaus-plexus/.github` build workflow (default
   `mvn verify javadoc:javadoc`, on the shared JDK and operating system matrix) and then the shared
   deploy workflow.
@@ -24,8 +27,7 @@ package's Javadoc); treat that as a binary contract, not dead code. Requires Jav
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - Realm or `ClassWorld` API behavior: its Javadoc, and `src/site/markdown/apiusage.md`. This includes
   which packages and classes a realm sees through imports and its parent.
@@ -34,5 +36,5 @@ same pull request. A refactor with no visible effect needs none.
   the Backward Compatibility section of `README.md` in step.
 - A page added or removed: the menu in `src/site/site.xml`.
 - The Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 
