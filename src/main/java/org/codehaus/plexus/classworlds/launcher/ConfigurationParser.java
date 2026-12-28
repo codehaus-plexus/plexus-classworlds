@@ -277,7 +277,9 @@ public class ConfigurationParser {
                                     try {
                                         addLoadURL(new URL(constituent));
                                     } catch (MalformedURLException e) {
-                                        throw new FileNotFoundException(constituent);
+                                        FileNotFoundException failure = new FileNotFoundException(constituent);
+                                        failure.initCause(e);
+                                        throw failure;
                                     }
                                 }
                             }
